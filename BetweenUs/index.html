@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf7f3">
+  <meta name="description" content="A private world for Lexie and Edis.">
+  <title>Between Us — Lexie & Edis</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="cloud.js" defer></script>
+<script src="app.js" defer></script>
+<script src="fog.js" defer></script>
+<script src="album.js" defer></script>
+</head>
+
+<body>
+  <svg class="icon-library"
+       xmlns="http://www.w3.org/2000/svg"
+       aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24">
+      <path d="m3 10 9-7 9 7M5 9v11h5v-6h4v6h5V9"/>
+    </symbol>
+
+    <symbol id="i-fog" viewBox="0 0 24 24">
+      <path d="M7 16a5 5 0 1 1 .5-10A6 6 0 0 1 19 8a4 4 0 0 1 0 8M7 20h10M10 16h4"/>
+    </symbol>
+
+    <symbol id="i-album" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="16" rx="3"/>
+      <path d="m3 16 5-5 5 5 3-3 5 5"/>
+      <circle cx="16" cy="9" r="1.5"/>
+    </symbol>
+
+    <symbol id="i-profile" viewBox="0 0 24 24">
+      <circle cx="12" cy="7" r="4"/>
+      <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+    </symbol>
+
+    <symbol id="i-heart" viewBox="0 0 24 24">
+      <path d="M20.5 4.5a5.5 5.5 0 0 0-8.5 1 5.5 5.5 0 0 0-8.5 7L12 21l8.5-8.5a5.5 5.5 0 0 0 0-8Z"/>
+    </symbol>
+
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/>
+      <circle cx="12" cy="10" r="2"/>
+    </symbol>
+
+    <symbol id="i-hourglass" viewBox="0 0 24 24">
+      <path d="M6 3h12M6 21h12M7 3v4c0 2 2 3 5 5-3 2-5 3-5 5v4M17 3v4c0 2-2 3-5 5 3 2 5 3 5 5v4"/>
+    </symbol>
+
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>
+    </symbol>
+
+    <symbol id="i-cloud" viewBox="0 0 24 24">
+      <path d="M6 19a5 5 0 1 1 1-10A6 6 0 0 1 19 10a4.5 4.5 0 0 1-.5 9Z"/>
+    </symbol>
+
+    <symbol id="i-rain" viewBox="0 0 24 24">
+      <path d="M6 15a4 4 0 1 1 1-8 5.5 5.5 0 0 1 11 1 3.5 3.5 0 0 1 0 7M7 18l-1 3M13 18l-1 3M19 18l-1 3"/>
+    </symbol>
+
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M6 18 18 6"/>
+    </symbol>
+
+    <symbol id="i-edit" viewBox="0 0 24 24">
+      <path d="m15 4 5 5M4 20l5-1L20 8a3.5 3.5 0 0 0-5-5L4 14Z"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <aside class="sidebar" aria-label="Main navigation">
+    <a href="#home" class="brand" aria-label="Between Us home">
+      Between Us
+      <svg class="brand-flourish"
+           viewBox="0 0 150 25"
+           aria-hidden="true">
+        <path d="M3 20c32-14 62 9 78-5 15-13 0-18-5-9-5-9-20-4-5 9 16 14 43-9 76-2"/>
+      </svg>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Pages">
+      <a class="nav-link" href="#home" data-nav="home">
+        <svg class="icon"><use href="#i-home"/></svg>
+        <span>Home</span>
+      </a>
+
+      <a class="nav-link" href="#fog" data-nav="fog">
+        <svg class="icon"><use href="#i-fog"/></svg>
+        <span>Fog</span>
+      </a>
+
+      <a class="nav-link" href="#album" data-nav="album">
+        <svg class="icon"><use href="#i-album"/></svg>
+        <span>Album</span>
+      </a>
+
+      <a class="nav-link" href="#profile" data-nav="profile">
+        <svg class="icon"><use href="#i-profile"/></svg>
+        <span>Profile</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-couple">
+      <img
+        src="assets/couple-avatar.png"
+        alt="Lexie the white rabbit and Edis the brown bear, with a little heart"
+        width="150"
+        height="110"
+      >
+      <p>Lexie & Edis</p>
+      <span>Our little world</span>
+    </div>
+  </aside>
+
+  <header class="mobile-header">
+    <a class="brand" href="#home">
+      Between Us <span aria-hidden="true">♡</span>
+    </a>
+
+    <a class="profile-shortcut"
+       href="#profile"
+       aria-label="Our profile">
+      <svg class="icon"><use href="#i-profile"/></svg>
+    </a>
+  </header>
+
+  <main id="main" class="main" tabindex="-1">
+    <section id="view-home"
+             class="view"
+             aria-labelledby="home-title">
+      <header class="page-heading">
+        <h1 id="home-title">Closer, even from afar.</h1>
+      </header>
+
+      <div class="home-grid">
+        <figure class="hero-art">
+          <img
+            src="assets/lexie-edis.jpg"
+            alt="Lexie, a white rabbit, and Edis, a brown bear, sharing a scarf beneath a crescent moon."
+            width="1536"
+            height="1024"
+            fetchpriority="high"
+          >
+        </figure>
+
+        <section class="people"
+                 aria-label="Our local time and weather">
+          <article class="person person-lexie">
+            <div class="person-top">
+              <div>
+                <h2>Lexie</h2>
+                <p class="city">
+                  <svg class="icon icon-tiny">
+                    <use href="#i-pin"/>
+                  </svg>
+                  Seoul
+                </p>
+              </div>
+
+              <svg class="icon weather-icon" aria-hidden="true">
+                <use id="lexie-weather-icon" href="#i-cloud"/>
+              </svg>
+            </div>
+
+            <div class="person-bottom">
+              <time class="clock" id="lexie-time">--:--</time>
+              <p class="weather" id="lexie-weather">
+                Checking weather…
+              </p>
+            </div>
+          </article>
+
+          <article class="person person-edis">
+            <div class="person-top">
+              <div>
+                <h2>Edis</h2>
+                <p class="city">
+                  <svg class="icon icon-tiny">
+                    <use href="#i-pin"/>
+                  </svg>
+                  <span id="edis-city">Australia</span>
+                </p>
+              </div>
+
+              <svg class="icon weather-icon" aria-hidden="true">
+                <use id="edis-weather-icon" href="#i-pin"/>
+              </svg>
+            </div>
+
+            <div class="person-bottom">
+              <time class="clock" id="edis-time" hidden>
+                --:--
+              </time>
+
+              <button
+                type="button"
+                class="text-button choose-city"
+                id="choose-city"
+                data-settings
+              >
+                Choose city
+              </button>
+
+              <p class="weather" id="edis-weather">
+                Set your local time
+              </p>
+            </div>
+          </article>
+        </section>
+
+        <section class="our-time"
+                 aria-labelledby="our-time-title">
+          <div class="section-title">
+            <h2 id="our-time-title">Our Time</h2>
+            <span aria-hidden="true"></span>
+          </div>
+
+          <div class="time-grid">
+            <button
+              type="button"
+              class="time-card countdown-card"
+              data-settings
+            >
+              <svg class="icon card-icon" aria-hidden="true">
+                <use href="#i-hourglass"/>
+              </svg>
+
+              <span class="time-copy">
+                <span class="card-label" id="countdown-label">
+                  Until our next hello
+                </span>
+
+                <strong id="countdown-value">
+                  — <span>days</span>
+                </strong>
+
+                <span class="card-detail" id="countdown-date">
+                  Add a date
+                </span>
+              </span>
+
+              <svg class="icon edit-icon" aria-hidden="true">
+                <use href="#i-edit"/>
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              class="time-card anniversary-card"
+              data-settings
+            >
+              <svg class="icon card-icon" aria-hidden="true">
+                <use href="#i-heart"/>
+              </svg>
+
+              <span class="time-copy">
+                <span class="card-label">Our anniversary</span>
+
+                <strong
+                  class="anniversary-value"
+                  id="anniversary-value"
+                  hidden
+                ></strong>
+
+                <span
+                  class="card-detail"
+                  id="anniversary-detail"
+                >
+                  Save our special day
+                </span>
+              </span>
+
+              <svg class="icon edit-icon" aria-hidden="true">
+                <use href="#i-edit"/>
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <section class="feature-grid"
+                 aria-label="Our shared spaces">
+          <a class="feature-card fog-card" href="#fog">
+            <svg class="icon feature-icon" aria-hidden="true">
+              <use href="#i-fog"/>
+            </svg>
+
+            <span>
+              <h2>Fog Window</h2>
+              <p>Leave a little love.</p>
+            </span>
+
+            <span
+              class="feature-motif fog-motif"
+              aria-hidden="true"
+            ></span>
+          </a>
+
+          <a class="feature-card album-card" href="#album">
+            <svg class="icon feature-icon" aria-hidden="true">
+              <use href="#i-album"/>
+            </svg>
+
+            <span>
+              <h2>Our Album</h2>
+              <p>Little moments, kept together.</p>
+            </span>
+
+            <span
+              class="feature-motif photo-motif"
+              aria-hidden="true"
+            ></span>
+          </a>
+        </section>
+      </div>
+
+      <footer class="page-footer">
+        <span>Just the two of us.</span>
+        <a href="https://open-meteo.com/"
+           target="_blank"
+           rel="noopener noreferrer">
+          Weather by Open-Meteo
+        </a>
+      </footer>
+    </section>
+
+    <section id="view-fog"
+             class="view"
+             hidden
+             aria-labelledby="fog-title">
+      <header class="page-heading">
+        <h1 id="fog-title">Fog Window</h1>
+        <p>Leave a little love.</p>
+      </header>
+
+      <div class="next-page fog-preview">
+        <svg class="icon" aria-hidden="true">
+          <use href="#i-fog"/>
+        </svg>
+        <h2>A window between us.</h2>
+        <p>A quiet place for the words you want to leave.</p>
+        <span class="preview-tag">Coming soon</span>
+        <a class="button secondary-button" href="#home">
+          Back to Home
+        </a>
+      </div>
+    </section>
+
+    <section id="view-album"
+             class="view"
+             hidden
+             aria-labelledby="album-title">
+      <header class="page-heading">
+        <h1 id="album-title">Our Album</h1>
+        <p>Little moments, kept together.</p>
+      </header>
+
+      <div class="next-page album-preview">
+        <svg class="icon" aria-hidden="true">
+          <use href="#i-album"/>
+        </svg>
+        <h2>Our story, in little moments.</h2>
+        <p>A shared home for your photos and mine.</p>
+        <span class="preview-tag">Coming soon</span>
+        <a class="button secondary-button" href="#home">
+          Back to Home
+        </a>
+      </div>
+    </section>
+
+    <section id="view-profile"
+             class="view"
+             hidden
+             aria-labelledby="profile-title">
+      <header class="page-heading">
+        <h1 id="profile-title">Our Profile</h1>
+        <p>A little world for Lexie & Edis.</p>
+      </header>
+
+      <div class="profile-panel">
+        <img
+          src="assets/lexie-edis.jpg"
+          alt="Lexie and Edis"
+          width="300"
+          height="200"
+        >
+
+        <div>
+          <h2>Lexie & Edis</h2>
+          <p>
+            Lexie · Seoul<br>
+            Edis · <span id="profile-edis-city">Australia</span>
+          </p>
+
+          <button
+            class="button"
+            type="button"
+            data-settings
+          >
+            Edit our details
+          </button>
+
+          <p class="local-note">
+            Our details are shared between us.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Pages">
+    <a class="nav-link" href="#home" data-nav="home">
+      <svg class="icon"><use href="#i-home"/></svg>
+      <span>Home</span>
+    </a>
+
+    <a class="nav-link" href="#fog" data-nav="fog">
+      <svg class="icon"><use href="#i-fog"/></svg>
+      <span>Fog</span>
+    </a>
+
+    <a class="nav-link" href="#album" data-nav="album">
+      <svg class="icon"><use href="#i-album"/></svg>
+      <span>Album</span>
+    </a>
+
+    <a class="nav-link" href="#profile" data-nav="profile">
+      <svg class="icon"><use href="#i-profile"/></svg>
+      <span>Profile</span>
+    </a>
+  </nav>
+
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-heading">
+      <h2 id="settings-title">Our little details</h2>
+
+      <button
+        class="icon-button"
+        id="close-settings"
+        type="button"
+        aria-label="Close settings"
+      >
+        <svg class="icon"><use href="#i-close"/></svg>
+      </button>
+    </div>
+
+    <form id="settings-form">
+      <label for="city-select">Edis’s city</label>
+
+      <div class="select-wrap">
+        <select id="city-select" name="city">
+          <option value="">Choose a city</option>
+          <option value="sydney">Sydney</option>
+          <option value="melbourne">Melbourne</option>
+          <option value="brisbane">Brisbane</option>
+          <option value="perth">Perth</option>
+          <option value="adelaide">Adelaide</option>
+          <option value="canberra">Canberra</option>
+          <option value="hobart">Hobart</option>
+          <option value="darwin">Darwin</option>
+        </select>
+      </div>
+
+      <label for="meeting-date">Our next meeting</label>
+      <input id="meeting-date" name="meeting" type="date">
+
+      <p class="field-note">
+        Counted by calendar days in Seoul.
+      </p>
+
+      <label for="anniversary-date">Our anniversary</label>
+      <input id="anniversary-date" name="anniversary" type="date">
+
+      <p
+        class="form-error"
+        id="settings-error"
+        role="alert"
+        hidden
+      ></p>
+
+      <p class="field-note storage-note">
+        Saved for both Lexie and Edis.
+      </p>
+
+      <button class="button save-button" type="submit">
+        Save our details
+      </button>
+    </form>
+  </dialog>
+
+  <p class="toast" id="toast" role="status" hidden>
+    Our details are saved.
+  </p>
+</body>
+</html>
