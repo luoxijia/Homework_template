@@ -49,6 +49,31 @@
         height: 100%;
         border: 0;
       }
+    
+      .betweenus-info-trigger {
+        display: block; border: 0; padding: 0; margin: 0 0 10px;
+        min-height: 44px; background: none; color: #6f5079;
+        font: 14px/1.5 sans-serif; text-align: left; cursor: pointer;
+      }
+      #betweenus-info {
+        width: min(520px, calc(100% - 32px)); box-sizing: border-box;
+        max-height: calc(100dvh - 32px); overflow: auto;
+        padding: 30px; border: 1px solid #dfd0e2; border-radius: 22px;
+        background: #faf7f3; color: #503647; line-height: 1.75;
+        -webkit-user-select: text; user-select: text;
+        -webkit-touch-callout: default;
+      }
+      #betweenus-info::backdrop { background: #50364766; }
+      #betweenus-info h2 { margin: 0 40px 18px 0; font: 32px Georgia, serif; }
+      #betweenus-info p { font-size: 16px; }
+      #betweenus-info dl { padding: 18px; border-radius: 14px; background: #eee4f0; }
+      #betweenus-info dt { font-size: 14px; margin-top: 10px; color: #6f5079; }
+      #betweenus-info dt:first-child { margin-top: 0; }
+      #betweenus-info dd { margin: 3px 0 0; font-size: 16px; overflow-wrap: anywhere; }
+      #betweenus-info form { position: absolute; right: 16px; top: 12px; }
+      #betweenus-info form button { width: 44px; height: 44px; border: 0; background: none; color: #503647; font-size: 28px; cursor: pointer; }
+      #betweenus-info .betweenus-open { display: inline-block; padding: 12px 20px; border-radius: 12px; background: #795c80; color: white; text-decoration: none; font-size: 16px; }
+
     </style>
   </head>
   <body>
@@ -60,6 +85,7 @@
       <a onclick="loadHomework('Homework5')">Homework5</a >
         <a onclick="loadHomework('Homework6')">You memo? I memo!</a>
       <a href="BetweenUs/" target="_blank" rel="noopener noreferrer">Between Us</a>
+      <button class="betweenus-info-trigger" type="button" onclick="document.getElementById('betweenus-info').showModal()">로그인 안내</button>
 
     </div>
 
@@ -67,6 +93,19 @@
       <!-- 처음 열었을 때 보여줄 과제 -->
       <iframe id="viewer" src="Homework1/index.html"></iframe>
     </div>
+
+
+    <dialog id="betweenus-info" aria-labelledby="betweenus-info-title">
+      <form method="dialog"><button type="submit" aria-label="닫기">×</button></form>
+      <h2 id="betweenus-info-title">Between Us</h2>
+      <p>교수님과 학우분들의 작품 체험을 위한 로그인 정보입니다. 아래 계정으로 로그인하시면 Lexie의 사용자 화면에서 Between Us를 이용하실 수 있습니다.</p>
+      <dl>
+        <dt>이메일</dt><dd>luo15668686238@163.com</dd>
+        <dt>비밀번호</dt><dd>Happy1224luo</dd>
+      </dl>
+      <p>공유 사진첩과 안개 창에 남긴 메시지의 재생 기능을 체험하실 수 있습니다.</p>
+      <p><a class="betweenus-open" href="BetweenUs/" target="_blank" rel="noopener noreferrer">Between Us 열기</a></p>
+    </dialog>
 
     <script>
       // 메뉴 클릭 시 iframe에 해당 폴더의 index.html을 불러옴
